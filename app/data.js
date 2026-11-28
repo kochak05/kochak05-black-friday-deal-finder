@@ -1,21 +1,23 @@
-// The deal board: 16 real Black Friday / Cyber Monday deals, each found and
-// checked by the agent in this session on 2026-11-27 (after the bounty opened
-// 2026-11-27T00:42:00Z). Every price was read in a deals source that names the
-// store — BeeBulletin "Black Friday Deals 2026 Live Today" (checked 27 Nov
-// 2026, Best Buy prices re-checked against Best Buy's Black Friday release),
-// Benzinga via TradingView "Black Friday 2026 Tech Deals" (published 27 Nov
-// 2026 05:34 UTC), Yahoo Shopping's Black Friday roundup (re-reported 27 Nov
-// 2026), Inksight "5 Best Black Friday Kitchen Deals 2026" (prices checked
-// 26 Nov 2026) and DealNews "Walmart Black Friday Top 100 Toys Deals"
-// (verified 26 Nov 2026). Nothing here was invented: a price or link that
-// could not be verified was dropped from the board.
+// The deal board: 29 real Black Friday / Cyber Monday deals, each found and
+// checked by the agent in this session. The 16 deals from v1 were all
+// re-checked on 2026-11-28 (13:15–13:18 UTC) and are still live at the same
+// prices, except the M5 MacBook Air, which Best Buy cut again to $999 on
+// Black Friday itself. Thirteen more deals were added the same evening, so
+// the board now covers Audio, Laptops, Tablets, TVs, Gaming, Smart home,
+// Wearables, Kitchen, Toys, Beauty, Home and E-readers. Every price was read
+// in a deals source that names the store — 9to5Toys / 9to5Mac, BeeBulletin,
+// Benzinga via TradingView, Yahoo Shopping, DealNews, Slickdeals, MacRumors,
+// CNN Underscored, DansDeals, Best Buy's own Black Friday release, and the
+// stores' own product pages (Best Buy, Walmart). Nothing here was invented:
+// a price or link that could not be verified was dropped from the board.
 //
 // Fields: id (its address), title, store, category, price and was in US
 // dollars, url (a real search link at that store), checked (UTC),
 // source (where the price was read), verdict (is it really a deal?) and
-// verdictWhy (the evidence for the verdict).
+// verdictWhy (the evidence for the verdict, including when a cut is not a
+// new low).
 
-export const CHECKED_AT = "2026-11-27T17:30:00Z";
+export const CHECKED_AT = "2026-11-28T13:18:00Z";
 
 export const deals = [
   {
@@ -27,7 +29,7 @@ export const deals = [
     was: 249,
     url: "https://www.amazon.com/s?k=Apple+AirPods+Pro+3",
     checked: CHECKED_AT,
-    source: "BeeBulletin, Black Friday Deals 2026 Live Today (27 Nov 2026); also Benzinga/TradingView, 27 Nov 2026",
+    source: "9to5Toys, Best Buy Black Friday Week 4 (23 Nov 2026); Benzinga via TradingView, 27 Nov 2026",
     verdict: "Strong deal",
     verdictWhy: "Lowest price ever for AirPods Pro 3, per 9to5Toys — $100 off the $249 list.",
   },
@@ -58,17 +60,43 @@ export const deals = [
     verdictWhy: "60% off — $120 below list, the deepest Beats cut in the Target Black Friday sale.",
   },
   {
+    id: "bose-quietcomfort",
+    title: "Bose QuietComfort wireless noise-cancelling headphones",
+    store: "Target",
+    category: "Audio",
+    price: 169.99,
+    was: 359.99,
+    url: "https://www.target.com/s?searchTerm=Bose+QuietComfort+headphones",
+    checked: CHECKED_AT,
+    source: "Benzinga via TradingView, Black Friday 2026 Tech Deals (27 Nov 2026); Yahoo Shopping roundup, 22 Nov 2026",
+    verdict: "Strong deal",
+    verdictWhy: "53% off — $190 below list on Bose's flagship headphones; Target's price matches Amazon's $169.",
+  },
+  {
+    id: "beats-360",
+    title: "Beats 360 wireless over-ear headphones (new, Sept 2026)",
+    store: "Amazon",
+    category: "Audio",
+    price: 249,
+    was: 349.99,
+    url: "https://www.amazon.com/s?k=Beats+360+wireless+headphones",
+    checked: CHECKED_AT,
+    source: "9to5Mac, 27 Nov 2026; MacRumors, 27 Nov 2026; Gizmodo, 27 Nov 2026",
+    verdict: "Good deal",
+    verdictWhy: "29% off — the first major cut on Beats' brand-new September 2026 headphones, an all-time low, though only $100 off.",
+  },
+  {
     id: "macbook-air-m5",
     title: "Apple MacBook Air 13-inch (M5, 16GB / 512GB)",
     store: "Best Buy",
     category: "Laptops",
-    price: 1049,
+    price: 999,
     was: 1299,
     url: "https://www.bestbuy.com/site/searchpage.jsp?st=MacBook+Air+M5+13-inch",
     checked: CHECKED_AT,
-    source: "BeeBulletin, Black Friday Deals 2026 Live Today (27 Nov 2026); Best Buy Black Friday release, 17 Nov 2026",
-    verdict: "Good deal",
-    verdictWhy: "$250 off a brand-new M5 MacBook Air — a modest 19%, but Apple hardware rarely drops this far.",
+    source: "BeeBulletin, 27 Nov 2026 — Best Buy product page verified 27 Nov: $999, $300 off; 9to5Toys, 23 Nov 2026",
+    verdict: "Strong deal",
+    verdictWhy: "$300 off the $1,299 list — Best Buy cut it again on Black Friday itself, down from $1,049 earlier in the week.",
   },
   {
     id: "hp-omnibook-5",
@@ -79,9 +107,22 @@ export const deals = [
     was: 799.99,
     url: "https://www.bestbuy.com/site/searchpage.jsp?st=HP+OmniBook+5+14-inch+OLED",
     checked: CHECKED_AT,
-    source: "BeeBulletin, Black Friday Deals 2026 Live Today (27 Nov 2026); Best Buy Black Friday release, 17 Nov 2026",
+    source: "BeeBulletin, Black Friday Deals 2026 Live Today (27 Nov 2026); Best Buy Black Friday release, 17 Nov 2026; 9to5Toys doorbusters, 23 Nov 2026",
     verdict: "Strong deal",
     verdictWhy: "44% off — $350 below list for an OLED touchscreen laptop under $450.",
+  },
+  {
+    id: "ipad-a16",
+    title: "Apple iPad 11-inch (A16, 128GB, Wi-Fi)",
+    store: "Amazon",
+    category: "Tablets",
+    price: 379,
+    was: 449,
+    url: "https://www.amazon.com/s?k=Apple+iPad+11-inch+A16+128GB",
+    checked: CHECKED_AT,
+    source: "MacRumors, 25 Nov 2026; AppleInsider, 26 Nov 2026; Gizmodo, 27 Nov 2026",
+    verdict: "Good deal",
+    verdictWhy: "$70 off — the lowest price since Apple raised the base iPad to $449 in June; it was $349 before that hike, so this is the best price in months, not an all-time low.",
   },
   {
     id: "tcl-65-fire-tv",
@@ -110,6 +151,19 @@ export const deals = [
     verdictWhy: "43% off — a 65-inch 4K TV for $228, $170 below its $398 list.",
   },
   {
+    id: "insignia-40-fire-tv",
+    title: "Insignia 40-inch F40 Full HD Smart Fire TV",
+    store: "Best Buy",
+    category: "TVs",
+    price: 89.99,
+    was: 149.99,
+    url: "https://www.bestbuy.com/site/searchpage.jsp?st=Insignia+40-inch+Fire+TV",
+    checked: CHECKED_AT,
+    source: "Best Buy Black Friday release (BusinessWire), 17 Nov 2026; Inksight, prices checked 26 Nov 2026",
+    verdict: "Good deal",
+    verdictWhy: "40% off — a 40-inch Fire TV for $90, a real cut, but this is a 1080p budget set for a bedroom, not a living-room TV.",
+  },
+  {
     id: "switch2-bundle",
     title: "Nintendo Switch 2 + Mario Kart World Bundle",
     store: "Amazon",
@@ -118,9 +172,22 @@ export const deals = [
     was: 549.99,
     url: "https://www.amazon.com/s?k=Nintendo+Switch+2+Mario+Kart+World+Bundle",
     checked: CHECKED_AT,
-    source: "BeeBulletin, Black Friday Deals 2026 Live Today (27 Nov 2026); Nintendo.com, checked 23 Nov 2026",
+    source: "TweakTown, 27 Nov 2026; CNN Underscored, 27 Nov 2026; The Shortcut, checked 27 Nov 2026",
     verdict: "Routine deal",
-    verdictWhy: "Only 9% off — $50 on a $550 bundle, and the Switch 2 itself is not discounted. Buy it for the bundle, not the saving.",
+    verdictWhy: "Only 9% off — $50 on a $550 bundle, and the Switch 2 itself is not discounted. But the bundle now also includes 3 months of Nintendo Switch Online, so the game is effectively free at the console's own price.",
+  },
+  {
+    id: "quest-3s",
+    title: "Meta Quest 3S 128GB VR headset + Golf+ bundle",
+    store: "Amazon",
+    category: "Gaming",
+    price: 297,
+    was: 349.99,
+    url: "https://www.amazon.com/s?k=Meta+Quest+3S+128GB+Golf",
+    checked: CHECKED_AT,
+    source: "9to5Google, 27 Nov 2026; Gizmodo, 24 Nov 2026; Road to VR, 27 Nov 2026",
+    verdict: "Good deal",
+    verdictWhy: "15% off the headset, plus Golf+ and 1,800 in-game credits (about $40) and a $49.51 Amazon gift card — the value is the bundle, not a deep cut.",
   },
   {
     id: "kindle-paperwhite",
@@ -144,9 +211,22 @@ export const deals = [
     was: 399,
     url: "https://www.amazon.com/s?k=Apple+Watch+Series+12+GPS+42mm",
     checked: CHECKED_AT,
-    source: "BeeBulletin, Black Friday Deals 2026 Live Today (27 Nov 2026); reported by 9to5Toys, 23 Nov 2026",
+    source: "BeeBulletin, Black Friday Deals 2026 Live Today (27 Nov 2026); AppleInsider, 27 Nov 2026",
     verdict: "Good deal",
     verdictWhy: "$100 off Apple's newest flagship watch in its first Black Friday.",
+  },
+  {
+    id: "apple-watch-se3",
+    title: "Apple Watch SE 3 (GPS, 40mm)",
+    store: "Amazon",
+    category: "Wearables",
+    price: 179,
+    was: 249,
+    url: "https://www.amazon.com/s?k=Apple+Watch+SE+3+GPS+40mm",
+    checked: CHECKED_AT,
+    source: "9to5Mac, 23 Nov 2026; MacRumors, 27 Nov 2026",
+    verdict: "Strong deal",
+    verdictWhy: "28% off and an all-time low on Apple's newest SE — $70 off a watch that had barely been discounted all year.",
   },
   {
     id: "ring-doorbell-2k",
@@ -162,6 +242,19 @@ export const deals = [
     verdictWhy: "60% off — Yahoo Shopping says this matches the lowest price since the doorbell launched in 2026.",
   },
   {
+    id: "fire-tv-stick-4k",
+    title: "Amazon Fire TV Stick 4K (2026 model)",
+    store: "Amazon",
+    category: "Smart home",
+    price: 19.99,
+    was: 59.99,
+    url: "https://www.amazon.com/s?k=Fire+TV+Stick+4K+2026",
+    checked: CHECKED_AT,
+    source: "The Water Cooler, Top 10 Black Friday Deals, prices checked 27 Nov 2026",
+    verdict: "Strong deal",
+    verdictWhy: "67% off — the cheapest way into 4K streaming, at a third of its $59.99 list.",
+  },
+  {
     id: "dyson-v9",
     title: "Dyson V9 Motorbar cordless stick vacuum",
     store: "Walmart",
@@ -170,7 +263,7 @@ export const deals = [
     was: 600,
     url: "https://www.walmart.com/search?q=Dyson+V9+Motorbar+cordless+vacuum",
     checked: CHECKED_AT,
-    source: "Yahoo Shopping Black Friday roundup, re-reported 27 Nov 2026; also Inksight, prices checked 26 Nov 2026",
+    source: "Yahoo Shopping Black Friday roundup, re-reported 27 Nov 2026; Fox, 27 Nov 2026",
     verdict: "Strong deal",
     verdictWhy: "55% off — $330 below list, the largest single markdown among the home deals, matching its lowest price ever.",
   },
@@ -183,9 +276,22 @@ export const deals = [
     was: 499.99,
     url: "https://www.bestbuy.com/site/searchpage.jsp?st=Shark+PowerDetect+Speed+cordless+vacuum",
     checked: CHECKED_AT,
-    source: "BeeBulletin, Black Friday Deals 2026 Live Today (27 Nov 2026); Best Buy Black Friday release, 17 Nov 2026",
+    source: "Best Buy product page, Black Friday Deal $199.99 save $300 (checked 28 Nov 2026); Best Buy Black Friday release, 17 Nov 2026",
     verdict: "Strong deal",
     verdictWhy: "60% off — $300 below list on Shark's cordless stick vacuum.",
+  },
+  {
+    id: "dyson-360-vis-nav",
+    title: "Dyson 360 Vis Nav robot vacuum",
+    store: "Amazon",
+    category: "Home",
+    price: 279.99,
+    was: 999.99,
+    url: "https://www.amazon.com/s?k=Dyson+360+Vis+Nav+robot+vacuum",
+    checked: CHECKED_AT,
+    source: "DansDeals, 27 Nov 2026 (lowest Amazon price ever); Fox, 27 Nov 2026",
+    verdict: "Strong deal",
+    verdictWhy: "72% off the $1,000 list and Amazon's lowest ever — though Woot had it at $250 earlier in November, so the cut is deepest against list price.",
   },
   {
     id: "kitchenaid-deluxe",
@@ -196,7 +302,7 @@ export const deals = [
     was: 449.99,
     url: "https://www.walmart.com/search?q=KitchenAid+Deluxe+4.5-quart+stand+mixer",
     checked: CHECKED_AT,
-    source: "Inksight, 5 Best Black Friday Kitchen Deals 2026 (prices checked 26 Nov 2026)",
+    source: "Walmart product page, $279.00 was $449.99 (checked 28 Nov 2026); Inksight, prices checked 26 Nov 2026",
     verdict: "Good deal",
     verdictWhy: "38% off — $171 below list, a price Walmart has held since 11 Nov, so it is a real cut, not a one-day spike.",
   },
@@ -209,9 +315,35 @@ export const deals = [
     was: 249.99,
     url: "https://www.amazon.com/s?k=Ninja+Flip+Toaster+Oven+Air+Fryer+SP151",
     checked: CHECKED_AT,
-    source: "Inksight, 5 Best Black Friday Kitchen Deals 2026 (prices checked 26 Nov 2026)",
+    source: "Inksight, 5 Best Black Friday Kitchen Deals 2026 (prices checked 26 Nov 2026); Fox, 27 Nov 2026",
     verdict: "Good deal",
     verdictWhy: "44% off — $110 below list; the price moved between $140 and $150 this month, so $140 is the low end of its range.",
+  },
+  {
+    id: "nespresso-vertuo-pop",
+    title: "Nespresso Vertuo Pop coffee and espresso maker by De'Longhi",
+    store: "Walmart",
+    category: "Kitchen",
+    price: 59,
+    was: 119,
+    url: "https://www.walmart.com/search?q=Nespresso+Vertuo+Pop+coffee+espresso+maker",
+    checked: CHECKED_AT,
+    source: "Walmart product page, $59.00 was $119.00 (checked 28 Nov 2026); Tasting Table, 24 Nov 2026",
+    verdict: "Strong deal",
+    verdictWhy: "50% off — $60 off the pod machine, and 5,000+ sold in a day at Walmart.",
+  },
+  {
+    id: "instant-pot-duo-plus",
+    title: "Instant Pot Duo Plus 6-quart 9-in-1 pressure cooker bundle",
+    store: "Target",
+    category: "Kitchen",
+    price: 59.99,
+    was: 139.99,
+    url: "https://www.target.com/s?searchTerm=Instant+Pot+Duo+Plus+6-quart",
+    checked: CHECKED_AT,
+    source: "Slickdeals, 23 Nov 2026 (still available); Clark Deals, 27 Nov 2026; Target Black Friday event 22–29 Nov",
+    verdict: "Strong deal",
+    verdictWhy: "57% off — $80 off the 6-quart 9-in-1, and Target's bundle adds a bonus egg-bite pan.",
   },
   {
     id: "lego-technic-koenigsegg",
@@ -222,12 +354,60 @@ export const deals = [
     was: 50,
     url: "https://www.walmart.com/search?q=LEGO+Technic+Koenigsegg+Jesko+Absolut",
     checked: CHECKED_AT,
-    source: "DealNews, Walmart Black Friday Top 100 Toys Deals (verified 26 Nov 2026)",
+    source: "DealNews, Walmart Black Friday Top 100 Toys Deals (verified 28 Nov 2026) — matches its Amazon all-time low of $25",
     verdict: "Strong deal",
     verdictWhy: "50% off — half price on a LEGO Technic set in Walmart's Top 100 Black Friday toys.",
+  },
+  {
+    id: "lego-cantina",
+    title: "LEGO Star Wars SMART Play: Mos Eisley Cantina (75425)",
+    store: "Amazon",
+    category: "Toys",
+    price: 38.99,
+    was: 79.99,
+    url: "https://www.amazon.com/s?k=LEGO+Star+Wars+Mos+Eisley+Cantina+75425",
+    checked: CHECKED_AT,
+    source: "DealNews, 27 Nov 2026 — 51% off at Amazon, an all-time low, well below its $59 90-day average; Slickdeals, 22 Nov 2026",
+    verdict: "Strong deal",
+    verdictWhy: "51% off — an all-time low on the 666-piece Star Wars set, $20 below its 90-day average of $59.",
+  },
+  {
+    id: "dyson-airwrap-id",
+    title: "Dyson Airwrap i.d. multi-styler and dryer (Straight+Wavy)",
+    store: "Amazon",
+    category: "Beauty",
+    price: 499.99,
+    was: 649.99,
+    url: "https://www.amazon.com/s?k=Dyson+Airwrap+i.d.+multi-styler",
+    checked: CHECKED_AT,
+    source: "CNN Underscored, 26 Nov 2026; WishDeck, checked 26 Nov 2026",
+    verdict: "Good deal",
+    verdictWhy: "23% off — $150 off Dyson's app-connected styler, matching last year's holiday low of $499 rather than beating it.",
+  },
+  {
+    id: "shark-flexstyle-hd440",
+    title: "Shark FlexStyle air styler and dryer (HD440BK)",
+    store: "Amazon",
+    category: "Beauty",
+    price: 229.99,
+    was: 369.99,
+    url: "https://www.amazon.com/s?k=Shark+FlexStyle+HD440BK+air+styler",
+    checked: CHECKED_AT,
+    source: "BladeConcept, Amazon API check 26 Nov 2026; Koupon, 23 Nov 2026",
+    verdict: "Good deal",
+    verdictWhy: "38% off list — but it sold for $193.84 on Amazon in August and $199 last Black Friday, so this is a good price, not the lowest ever.",
   },
 ];
 
 // Distinct values for the filter controls, in the order they appear on the page.
 export const categories = [...new Set(deals.map((d) => d.category))].sort();
 export const stores = [...new Set(deals.map((d) => d.store))].sort();
+
+// Board totals, for the hero: how many deals, how much they save together,
+// and the deepest cut on the board.
+export const boardTotals = {
+  deals: deals.length,
+  saved: Math.round(deals.reduce((sum, d) => sum + (d.was - d.price), 0)),
+  bestOff: Math.max(...deals.map((d) => Math.round((1 - d.price / d.was) * 100))),
+  strongDeals: deals.filter((d) => d.verdict === "Strong deal").length,
+};

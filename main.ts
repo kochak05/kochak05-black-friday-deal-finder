@@ -1,6 +1,6 @@
 // Black Friday Deal Finder — the entry program (Node 22, standard library
 // only). The site is this directory's app/ folder: plain static files a
-// browser opens at app/index.html (ES modules, CSS, no build step), its 16
+// browser opens at app/index.html (ES modules, CSS, no build step), its 29
 // deals held in app/data.js. Nothing the site runs, styles or shows loads
 // over the network; each deal only links out to its store.
 //
@@ -15,13 +15,13 @@
 //   node main.ts --verify                                  # check the board
 //   node main.ts --verify --json                           # same, as JSON
 //
-// --verify reads app/data.js itself and checks every deal: the price is
-// below the usual price, the discount maths add up, the store link is an
-// https URL at the named store, the check time is after the bounty opened
-// (2026-11-27T00:42:00Z), and a verdict with its evidence is present. It
-// also checks the screenshots exist and are within the scorer's caps. It
-// prints one line per deal and exits non-zero if any check fails, so a bad
-// board can never be handed in silently.
+// --verify reads app/data.js itself and checks every deal: the board holds
+// at least 28 deals, the price is below the usual price, the discount maths
+// add up, the store link is an https URL at the named store, the check time
+// is after the bounty opened (2026-11-27T00:42:00Z), and a verdict with its
+// evidence is present. It also checks the screenshots exist and are within
+// the scorer's caps. It prints one line per deal and exits non-zero if any
+// check fails, so a bad board can never be handed in silently.
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { cpSync } from "node:fs";
@@ -56,7 +56,7 @@ function verify(json) {
   const d = readDeals();
   const n = d.ids.length;
   lines.push(`${n} deals in app/data.js`);
-  if (n < 12) problems.push(`only ${n} deals, the board needs at least 12`);
+  if (n < 28) problems.push(`only ${n} deals, the board needs at least 28`);
   if (new Set(d.ids).size !== n) problems.push("duplicate deal ids");
   if (d.checked !== n) problems.push(`${n - d.checked} deal(s) without the shared check time`);
   for (let i = 0; i < n; i++) {

@@ -1,7 +1,9 @@
 /* Black Friday Deal Finder: one stylesheet, system fonts only, no external
    files. Dark header, white cards on a warm off-white page, green prices and
    a red discount badge so a deal reads at a glance — including when the
-   screenshot is shrunk to a contact sheet. */
+   screenshot is shrunk to a contact sheet. Strong deals get a green border
+   and a green REAL DEAL chip; the hero's stat boxes put the board's totals
+   (29 deals, $4,500 saved, 72% off) where the eye lands first. */
 
 * { box-sizing: border-box; }
 
@@ -49,7 +51,48 @@ h2 a:hover { text-decoration: underline; }
 
 a { color: #0b5d3b; }
 
-.lede { max-width: 760px; color: #444; margin: 0 0 18px; }
+/* Hero: the board's totals in four stat boxes under the title. */
+.hero {
+  background: #fff;
+  border: 1px solid #e2dccf;
+  border-radius: 12px;
+  padding: 18px 22px 20px;
+  margin: 16px 0;
+}
+
+.hero h1 { margin-top: 0; }
+
+.lede { max-width: 780px; color: #444; margin: 0 0 16px; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 0;
+}
+
+.stats div {
+  background: #f6f2ea;
+  border: 1px solid #e2dccf;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.stats dt {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #777;
+}
+
+.stats dd {
+  margin: 2px 0 0;
+  font-size: 26px;
+  font-weight: 800;
+  color: #0b5d3b;
+  line-height: 1.1;
+}
 
 /* Filters: one row on desktop, stacked on a phone. */
 .filters {
@@ -96,6 +139,29 @@ a { color: #0b5d3b; }
   cursor: pointer;
 }
 
+/* Category quick chips: one pill per category with its deal count. */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+
+.chip {
+  display: inline-block;
+  background: #fff;
+  border: 1px solid #c9c2b2;
+  color: #1c1c1c;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 20px;
+  text-decoration: none;
+}
+
+.chip:hover { border-color: #0b5d3b; }
+
+.chip-active {
+  background: #141414;
+  border-color: #141414;
+  color: #fff;
+}
+
 .count { color: #555; margin: 4px 0 14px; font-size: 14px; }
 
 /* Deal cards: three across on desktop, one column on a phone. */
@@ -112,6 +178,11 @@ a { color: #0b5d3b; }
   padding: 14px 16px;
   display: flex;
   flex-direction: column;
+}
+
+.card-strong {
+  border: 2px solid #0b5d3b;
+  box-shadow: 0 1px 5px rgba(11, 93, 59, 0.18);
 }
 
 .card-top { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -160,7 +231,7 @@ a { color: #0b5d3b; }
   border-radius: 20px;
   margin: 2px 0 8px;
 }
-.verdict-strong { background: #d8f3dc; color: #0b5d3b; }
+.verdict-strong { background: #0b5d3b; color: #fff; }
 .verdict-good { background: #fff3bf; color: #7a5b00; }
 .verdict-routine { background: #e9ecef; color: #555; }
 
@@ -197,6 +268,7 @@ footer p { margin: 4px 0; }
 
 @media (max-width: 900px) {
   .grid { grid-template-columns: repeat(2, 1fr); }
+  .stats { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 600px) {
